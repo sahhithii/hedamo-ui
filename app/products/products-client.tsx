@@ -130,7 +130,12 @@ export default function ProductsClient() {
           </div>
 
           <div className="md:col-span-3">
-            <Select value={status} onValueChange={setStatus}>
+            <Select
+  value={status}
+  onValueChange={(v) => setStatus(v as ProductStatus | "all")}
+>
+
+
               <SelectTrigger className="h-10">
                 <SelectValue placeholder="Status" />
               </SelectTrigger>
@@ -144,7 +149,13 @@ export default function ProductsClient() {
           </div>
 
           <div className="md:col-span-3">
-            <Select value={sortBy} onValueChange={(v) => setSortBy(v as any)}>
+            <Select
+  value={sortBy}
+  onValueChange={(v) => {
+    if (v === "updated" || v === "name") setSortBy(v)
+  }}
+>
+
               <SelectTrigger className="h-10">
                 <SelectValue placeholder="Sort" />
               </SelectTrigger>
